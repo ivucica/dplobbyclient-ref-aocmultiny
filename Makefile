@@ -1,13 +1,13 @@
 # Build toolchain
-WXC = wx-config --static=yes
-PKGCONFIG = i686-w64-mingw32-pkg-config
+WXC = /mingw32/bin/wx-config --static=yes
+PKGCONFIG = /mingw32/bin/i686-w64-mingw32-pkg-config
 CC = i686-w64-mingw32-g++
 AR = i686-w64-mingw32-ar
 
 # Common flags
-CFLAGS = -c -Wall -std=c++14 -g -I./include -DUNICODE
+CFLAGS = -c -Wall -std=c++14 -g -I./include -DUNICODE -isystem /mingw32/include/wx-3.0
 # Convenience defs for linking DirectPlay/dplib
-LD_DPLAY = -ldxguid -ldplayx
+LD_DPLAY = -ldxguid -ldplayx -L/opt/lib/gcc/i686-w64-mingw32/6.3.0/../../../../i686-w64-mingw32/lib/
 LD_DPLIB = -Llib/ -ldplib $(LD_DPLAY)
 
 # Common utilities used by various targets
